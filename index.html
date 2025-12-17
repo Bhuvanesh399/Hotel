@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Room Allocation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .output {
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hostel Room Allocation System</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="roll" placeholder="Roll Number">
+    <button onclick="allocateRoom()">Allocate Room</button>
+
+    <input type="number" id="freeRoomNo" placeholder="Room Number to Free">
+    <button onclick="freeRoom()">Free Room</button>
+
+    <button onclick="viewAllocations()">View Allocations</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+    const totalRooms = 10;
+    let rooms = Array(totalRooms + 1).fill(false);
+    let students = [];
+
+    function allocateRoom() {
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+
+        if (name === "" || roll === "") {
+            alert("Enter all details!");
+            return;
+        }
+
+        let roomNo = -1;
+        for (let i = 1; i <= totalRooms; i++) {
+            if (!rooms[i]) {
+                roomNo = i;
+                rooms[i] = true;
+                break;
+            }
+        }
+
+        if (roomNo === -1) {
+            alert("❌ No rooms available!");
+        } else {
+            students.push({ name, roll, roomNo });
+            alert("✅ Room allocated! Room No: " + roomNo);
+        }
+    }
+
+    function viewAllocations() {
+        let output = document.getElementById("output");
+
+        if (students.length === 0) {
+            output.innerHTML = "No rooms allocated yet.";
+            return;
+        }
+
+        let table = `
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Room No</th>
+                </tr>
+        `;
+
+        students.forEach(s => {
+            table += `
+                <tr>
+                    <td>${s.name}</td>
+                    <td>${s.roll}</td>
+                    <td>${s.roomNo}</td>
+                </tr>
+            `;
+        });
+
+        table += "</table>";
+        output.innerHTML = table;
+    }
+
+    function freeRoom() {
+        let roomNo = document.getElementById("freeRoomNo").value;
+        let index = students.findIndex(s => s.roomNo == roomNo);
+
+        if (index === -1) {
+            alert("❌ Room not found!");
+        } else {
+            rooms[roomNo] = false;
+            students.splice(index, 1);
+            alert("✅ Room " + roomNo + " freed successfully");
+        }
+    }
+</script>
+
+</body>
+</html>
